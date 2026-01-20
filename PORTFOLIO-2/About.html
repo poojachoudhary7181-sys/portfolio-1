@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Portfolio Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #edd4af;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg,
+          rgba(7, 10, 12, 0.28),
+          rgba(7, 10, 12, 0.12));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      font-size: 1.4rem;
+    }
+
+    .brand .accent {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 0;
+      transition: color 0.18s;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--accent);
+    }
+
+    /* mobile hamburger */
+    .hamb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hamb .line {
+      width: 20px;
+      height: 2px;
+      background: #eaf2ff;
+      position: relative;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 72px 0 0 0;
+      background: linear-gradient(180deg,
+          rgba(6, 10, 12, 0.95),
+          rgba(6, 10, 12, 0.98));
+      transform: translateX(100%);
+      transition: transform 0.45s;
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 14px 0;
+      font-size: 1.4rem;
+      color: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section Styling */
+    .hero-section {
+      padding: 80px 0;
+      background-color: #edd4af;
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .blue-text {
+      color: #2b58f8;
+    }
+
+    .hero-text p {
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .stats-container {
+      display: flex;
+      gap: 30px;
+    }
+
+    .stat-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .stat-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .blue-bg {
+      background: #eef2ff;
+      color: #2b58f8;
+    }
+
+    .green-bg {
+      background: #e6fcf5;
+      color: #08d99c;
+    }
+
+    /* Projects Grid Styling */
+    .projects-section {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-bottom: 60px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8faff;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .blue-text {
+      color: #2b58f8;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0;
+      background: #edd4af;
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-image {
+      flex: 0.8;
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.9rem;
+    }
+
+    .stat-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .blue-light {
+      background: #eef2ff;
+      color: #2b58f8;
+    }
+
+    .green-light {
+      background: #e6fcf5;
+      color: #08d99c;
+    }
+
+    /* Process & Projects Section */
+    .process-section {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .section-header {
+      max-width: 800px;
+      margin: 0 auto 60px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .section-header p {
+      color: #777;
+      font-size: 1rem;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-bottom: 60px;
+    }
+
+    .process-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 24px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      border: 1px solid #f0f0f0;
+      transition: 0.3s;
+    }
+
+    .process-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+    }
+
+    .red-grad {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    }
+
+    .blue-grad {
+      background: linear-gradient(135deg, #2b58f8, #50c9c3);
+    }
+
+    .purple-grad {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    }
+
+    .orange-grad {
+      background: linear-gradient(135deg, #ff8a00, #ff4e00);
+    }
+
+    .process-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #1a1a1a;
+    }
+
+    .process-card p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .explore-link {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* CTA Button */
+    .cta-box p {
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .btn-gradient {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to right, #2b58f8, #a832ff);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(43, 88, 248, 0.3);
+    }
+
+    /* Floating Buttons */
+    .floating-contact {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 100;
+    }
+
+    .floating-contact a {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .wa-float {
+      background: #25d366;
+    }
+
+    .phone-float {
+      background: #2b58f8;
+    }
+
+    .project-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: left;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+      border: 1px solid #f0f0f0;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.07);
+    }
+
+    .card-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+    }
+
+    .red-grad {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    }
+
+    .blue-grad {
+      background: linear-gradient(135deg, #2b58f8, #50c9c3);
+    }
+
+    .purple-grad {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    }
+
+    .orange-grad {
+      background: linear-gradient(135deg, #ff8a00, #ff4e00);
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .explore-link {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* CTA Button Section */
+    .cta-container p {
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(to right, #2b58f8, #9b30ff);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(43, 88, 248, 0.3);
+    }
+
+    /* Floating Buttons */
+    .floating-btns {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .float-wa {
+      background: #25d366;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    .float-call {
+      background: #2b58f8;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .confused-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .confused-image {
+        margin-top: 40px;
+      }
+    }
+
+    .site-footer {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 60px 8% 0;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-box h3 {
+      margin-bottom: 15px;
+      color: #22c55e;
+    }
+
+    .footer-box p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer-box ul {
+      list-style: none;
+    }
+
+    .footer-box ul li {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .footer-box ul li a {
+      color: #e5e7eb;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-box ul li a:hover {
+      color: #22c55e;
+      padding-left: 5px;
+    }
+
+    .footer-social {
+      margin-top: 15px;
+    }
+
+    .footer-social a {
+      display: inline-block;
+      margin-right: 10px;
+      font-size: 20px;
+      color: #22c55e;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      padding: 15px;
+      text-align: center;
+      border-top: 1px solid #334155;
+      font-size: 14px;
+    }
+  </style>
+
+  <body>
+
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <span class="accent">PO</span>O<span class="accent">JA</span>in
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="new.html">Home</a></li>
+            <li><a href="project.html">Projects</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="hamb" id="hamb" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="line" style="display: block; width: 20px; height: 2px; background: #fff"></span>
+        </button>
+      </div>
+
+      <!-- mobile menu -->
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <ul>
+          <li><a href="#home" onclick="closeNav()">Home</a></li>
+          <li><a href="#services" onclick="closeNav()">Services</a></li>
+          <li><a href="file:///C:/Users/tamnn/OneDrive/Desktop/projuct/potphoyaliyo/index.html#services"
+              onclick="closeNav()">Projects</a></li>
+          <li><a href="#about" onclick="closeNav()">About</a></li>
+          <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-flex">
+        <div class="hero-content">
+          <h1>Creative Web Development <span class="blue-text"> Solutions for Fast, Secure & </span> Scalable Websites
+          </h1>
+          <p>As a renowned website design company in India, we build & integrate customized web applications using
+            modern technology to transform your digital presence into success.</p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-icon blue-light"><i class="fas fa-users"></i></div>
+              <div><strong>10+</strong><br>Years of Expertise</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon green-light"><i class="fas fa-award"></i></div>
+              <div><strong>97%</strong><br>Customer Satisfaction</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://t4.ftcdn.net/jpg/06/09/87/57/360_F_609875768_XhlL6uBJRiBWpOzWJhFY4k25u8gMgMUF.jpg"
+            alt="Projects Showcase">
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How Our <span class="blue-text">Web Development Process</span> Works?</h2>
+          <p>We follow a comprehensive web development process from initiation to execution to deliver valuable &
+            measurable outcomes.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="card-icon red-grad"><i class="fas fa-play"></i></div>
+            <h3>Netflix Clone</h3>
+            <p>High-performance movie streaming interface with dynamic content loading.</p>
+            <a href="#" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="process-card">
+            <div class="card-icon blue-grad"><i class="fas fa-shopping-bag"></i></div>
+            <h3>Flipkart Clone</h3>
+            <p>Swift & secure e-commerce solution with cart and search functionality.</p>
+            <a href="#" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="process-card">
+            <div class="card-icon purple-grad"><i class="fas fa-code"></i></div>
+            <h3>My Portfolio</h3>
+            <p>Customized web solution to showcase digital presence and skills.</p>
+            <a href="#" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="process-card">
+            <div class="card-icon orange-grad"><i class="fas fa-calculator"></i></div>
+            <h3>Smart Calculator</h3>
+            <p>Address logical issues & complex calculations with a clean UI.</p>
+            <a href="#" class="explore-link">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <p>Need a customized web solution? Our team got you covered</p>
+          <a href="#" class="btn-gradient">Get a Free Consultation <i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="floating-contact">
+      <a href="#" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="phone-float"><i class="fas fa-phone-alt"></i></a>
+    </div>
+    <!-- FOOTER START -->
+    <footer class="site-footer">
+
+      <div class="footer-container">
+
+        <!-- ABOUT -->
+        <div class="footer-box">
+          <h3>About Me</h3>
+          <p>
+            I am a professional Web Developer & Coder.
+            I build fast, modern and business-ready websites
+            for startups, companies and individuals.
+          </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Me</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Testimonials</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="footer-box">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#">Website Development</a></li>
+            <li><a href="#">Portfolio Website</a></li>
+            <li><a href="#">Business Website</a></li>
+            <li><a href="#">Landing Page</a></li>
+            <li><a href="#">UI / UX Design</a></li>
+            <li><a href="#">Website Redesign</a></li>
+          </ul>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="footer-box">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <ul>
+            <li>Email: yourmail@gmail.com</li>
+            <li>Phone: +91 XXXXX XXXXX</li>
+            <li>Location: India</li>
+          </ul>
+
+          <div class="footer-social">
+            <a href="#">🌐</a>
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">💼</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM -->
+      <div class="footer-bottom">
+        © 2026 | Designed & Developed by <strong>Your Name</strong>
+      </div>
+
+    </footer>
+
+  </body>
+
+  </html>

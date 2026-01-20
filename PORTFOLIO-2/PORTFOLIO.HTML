@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IT Portfolio | Professional Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:#f8fafc;
+  color:#0f172a;
+  line-height:1.6;
+}
+img{width:100%;display:block}
+a{text-decoration:none}
+header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 60;
+        backdrop-filter: blur(6px);
+        background: linear-gradient(
+          180deg,
+          rgba(7, 10, 12, 0.28),
+          rgba(7, 10, 12, 0.12)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        font-size: 1.4rem;
+      }
+      .brand .accent {
+        color: var(--accent);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 6px 0;
+        transition: color 0.18s;
+      }
+      nav a:hover,
+      nav a:focus {
+        color: var(--accent);
+      }
+
+      /* mobile hamburger */
+      .hamb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: transparent;
+        cursor: pointer;
+      }
+      .hamb .line {
+        width: 20px;
+        height: 2px;
+        background: #eaf2ff;
+        position: relative;
+      }
+      .mobile-menu {
+        position: fixed;
+        inset: 72px 0 0 0;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 10, 12, 0.95),
+          rgba(6, 10, 12, 0.98)
+        );
+        transform: translateX(100%);
+        transition: transform 0.45s;
+        z-index: 55;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+      .mobile-menu ul {
+        list-style: none;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      .mobile-menu a {
+        display: block;
+        padding: 14px 0;
+        font-size: 1.4rem;
+        color: white;
+      }
+
+/* ===== COMMON ===== */
+section{padding:90px 20px}
+.container{max-width:1500px;margin:auto}
+h2{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:15px;
+}
+.section-sub{
+  text-align:center;
+  color:#475569;
+  margin-bottom:50px;
+}
+.btn{
+  padding:14px 36px;
+  background:linear-gradient(135deg,#38bdf8,#6366f1);
+  color:#020617;
+  border-radius:30px;
+  font-weight:700;
+  display:inline-block;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  /* background:linear-gradient(120deg,#020617,#0f172a); */
+  background-color: #edd4af;
+  color:#0e0101;
+  display:flex;
+  align-items:center;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.hero h1{
+  font-size:46px;
+  margin-bottom:15px;
+}
+.hero p{
+  color:#000000;
+  margin-bottom:25px;
+}
+.hero img{
+  border-radius:24px;
+  box-shadow:0 30px 60px rgba(0,0,0,.4);
+}
+
+/* ===== VALUE ===== */
+.offerings{
+    padding:80px 6%;
+    text-align:center;
+    margin-bottom: none;
+}
+
+.offerings h2{
+    font-size:36px;
+    margin-bottom:3px;
+    font-weight:700;
+}
+
+/* GRID */
+.offerings-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid #e5e7eb;
+    border-left:1px solid #e5e7eb;
+}
+
+.offer-card{
+    padding:40px 20px;
+    border-right:1px solid #e5e7eb;
+    border-bottom:1px solid #e5e7eb;
+    transition:0.3s;
+}
+
+.offer-card:hover{
+    background:#f9fafb;
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:18px;
+}
+
+.offer-card h4{
+    font-size:16px;
+    font-weight:600;
+    color:#111827;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+    .offerings-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+@media(max-width:600px){
+    .offerings-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ===== SERVICES ===== */
+.section{
+  max-width:1350px;
+  background-color: #f9ebdd;
+  margin: 80px;
+
+  margin-top:-30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:90px;
+  position:relative;
+}
+
+/* LEFT */
+.left{
+  width:50%;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#ffe9e2;
+  color:#ff6a3d;
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:14px;
+}
+
+.left h2{
+  font-size:38px;
+  font-weight:700;
+  margin:20px 0 30px;
+}
+
+/* CARD */
+.card{
+  background:#f3e4c4;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
+  display:flex;
+  gap:15px;
+  transition:0.3s;
+}
+
+.card:hover{
+  box-shadow:0 15px 35px rgba(0,0,0,0.06);
+  transform:translateY(-5px);
+}
+
+.icon{
+  font-size:28px;
+}
+
+.card h3{
+  font-size:18px;
+  margin-bottom:6px;
+}
+
+.card p{
+  font-size:14px;
+  color:#666;
+}
+
+/* BUTTONS */
+.buttons{
+  margin-top:30px;
+}
+
+.btn{
+  padding:14px 26px;
+  font-size:15px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:#ff6a3d;
+  color:#fff;
+}
+
+.btn-outline{
+  background:#fff;
+  color:#ff6a3d;
+  border:1px solid #ff6a3d;
+  margin-left:12px;
+}
+
+/* RIGHT */
+.right{
+  width:50%;
+  padding-top:70px;
+ 
+  position:relative;
+}
+
+/* FLOATING CARD */
+.floating{
+  position:absolute;
+  top:-120px;
+  left:20px;
+  background:#fff;
+  padding:14px 20px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+
+.floating span{
+  color:#ff6a3d;
+  font-weight:bold;
+}
+/* ===== PROCESS ===== */
+.testimonial-section{
+  max-width:1350px;
+  margin: 80px;
+
+  margin-top:-30px;
+  padding:0 20px;
+}
+
+.testimonial-section h2{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:60px;
+  font-weight:700;
+}
+
+/* GRID */
+.testimonial-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(380px,3fr));
+  gap:10px;
+}
+
+/* CARD */
+.testimonial-card{
+  background:#ffffff;
+  border:1px solid #eee;
+  border-radius:14px;
+  padding:10px;
+  transition:0.3s;
+}
+
+.testimonial-card:hover{
+  box-shadow:0 20px 40px rgba(0,0,0,0.08);
+  transform:translateY(-6px);
+}
+
+/* QUOTE */
+.quote{
+  font-size:50px;
+  color:#2e8b57;
+  margin-bottom:20px;
+  line-height:1;
+}
+
+/* TEXT */
+.testimonial-text{
+  font-size:15px;
+  line-height:1.7;
+  color:#444;
+  margin-bottom:40px;
+}
+
+/* DIVIDER */
+.divider{
+  border-top:1px dashed #ccc;
+  margin-bottom:20px;
+}
+
+/* USER */
+.user{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.user img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.user h4{
+  font-size:16px;
+}
+
+.user span{
+  font-size:14px;
+  color:#777;
+}
+
+/* ===== PROJECTS ===== */
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+.confused-section{
+  background:#dcd8c7;
+  padding:90px 8%;
+  position:relative;
+  overflow:hidden;
+}
+
+.confused-container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LEFT */
+.confused-content{
+  max-width:600px;
+  animation:fadeLeft 1s ease;
+}
+
+.confused-content h2{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.confused-content p{
+  font-size:18px;
+  margin-bottom:30px;
+  color:#333;
+}
+
+.confused-content span{
+  color:#1f5f1f;
+  font-weight:bold;
+}
+
+.btn-group{
+  display:flex;
+  gap:15px;
+}
+
+.btn{
+  padding:14px 28px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.primary{
+  background:#1f3d1b;
+  color:white;
+}
+
+.secondary{
+  background:#ffffff;
+  color:#1f3d1b;
+  border:2px solid #1f3d1b;
+}
+
+/* RIGHT IMAGE */
+.confused-image{
+  animation:fadeRight 1s ease;
+}
+
+.confused-image img{
+  max-width:330px;
+}
+
+/* POPUP FORM */
+.popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.popup-box{
+  background:#fff;
+  width:90%;
+  max-width:600px;
+  padding:30px;
+  border-radius:12px;
+  animation:scaleUp 0.4s ease;
+}
+
+.popup-box h3{
+  margin-bottom:20px;
+  font-size:26px;
+}
+
+.popup-box input,
+.popup-box textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:15px;
+}
+
+.popup-box button{
+  width:100%;
+  padding:14px;
+  background:#f5ecca;
+  color:white;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+}
+
+.close{
+  text-align:right;
+  font-size:18px;
+  cursor:pointer;
+  color:red;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#eddba9;
+  color:white;
+  padding:14px 18px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* ANIMATIONS */
+@keyframes fadeLeft{
+  from{opacity:0; transform:translateX(-50px);}
+  to{opacity:1; transform:translateX(0);}
+}
+
+@keyframes fadeRight{
+  from{opacity:0; transform:translateX(50px);}
+  to{opacity:1; transform:translateX(0);}
+}
+
+@keyframes scaleUp{
+  from{transform:scale(0.7); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .confused-container{
+    flex-direction:column;
+    text-align:center;
+  }
+  .btn-group{
+    justify-content:center;
+  }
+  .confused-image{
+    margin-top:40px;
+  }
+}
+.site-footer{
+  background:#0f172a;
+  color:#e5e7eb;
+  padding:60px 8% 0;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+}
+
+.footer-box h3{
+  margin-bottom:15px;
+  color:#22c55e;
+}
+
+.footer-box p{
+  font-size:14px;
+  line-height:1.6;
+}
+
+.footer-box ul{
+  list-style:none;
+}
+
+.footer-box ul li{
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.footer-box ul li a{
+  color:#e5e7eb;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.footer-box ul li a:hover{
+  color:#22c55e;
+  padding-left:5px;
+}
+
+.footer-social{
+  margin-top:15px;
+}
+
+.footer-social a{
+  display:inline-block;
+  margin-right:10px;
+  font-size:20px;
+  color:#22c55e;
+  text-decoration:none;
+}
+
+.footer-bottom{
+  margin-top:40px;
+  padding:15px;
+  text-align:center;
+  border-top:1px solid #334155;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<header>
+      <div class="container nav">
+        <div class="brand">
+          <span class="accent">PO</span>O<span class="accent">JA</span>in
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="project.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="content.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button
+          class="hamb"
+          id="hamb"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Open menu"
+        >
+          <span
+            class="line"
+            style="display: block; width: 20px; height: 2px; background: #fff"
+          ></span>
+        </button>
+      </div>
+
+      <!-- mobile menu -->
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <ul>
+          <li><a href="#home" onclick="closeNav()">Home</a></li>
+          <li><a href="#services" onclick="closeNav()">Services</a></li>
+          <li><a href="https://www.theforage.com/blog/wp-content/uploads/2022/09/what-is-a-web-developer.jpg" onclick="closeNav()">Projects</a></li>
+          <li><a href="#about" onclick="closeNav()">About</a></li>
+          <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h1>Build IT Projects That Scale Your Business</h1>
+      <p>
+        Professional IT solutions including websites,
+        software systems, dashboards and digital platforms —
+        designed for performance and growth.
+      </p>
+      <a class="btn" href="#contact">Get Started</a>
+    </div>
+    <img src="https://www.theforage.com/blog/wp-content/uploads/2022/09/what-is-a-web-developer.jpg" alt="IT Development">
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="offerings">
+    <h2>Problems Others Overlook — We Don’t.</h2>
+    <p>Are These Website Problems Holding Your Business Back?</p>
+
+    <div class="offerings-grid">
+
+        <div class="offer-card">
+            <div class="icon">🎨</div>
+            <h4>Unprofessional Website Design</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🧩</div>
+            <h4>Slow Loading Speed</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">📱</div>
+            <h4>Not Mobile Friendly</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">❌</div>
+            <h4>No Clear Call-to-Action (CTA)</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">📉</div>
+            <h4>Low Conversion Rate</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🔍</div>
+            <h4>Poor SEO Structure</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🧱</div>
+            <h4>Confusing Layout & Navigation</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🔐</div>
+            <h4>Security Issues</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🧩</div>
+            <h4>No Custom Features</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">📝</div>
+            <h4>Hard to Update Content</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">⚠️</div>
+            <h4>Broken Links & Errors</h4>
+        </div>
+
+        <div class="offer-card">
+            <div class="icon">🧠</div>
+            <h4>Bad User Experience</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section">
+
+<!-- LEFT SIDE -->
+<div class="left">
+  <div class="badge">🎨 Premium Offerings</div>
+
+  <h2>What you will gain ?</h2>
+
+  <div class="card">
+    <div class="icon">🎨</div>
+    <div>
+      <h3>Modern & Professional UI Design</h3>
+      <p>I create clean, modern designs that build trust in your brand. Every element is visually appealing and user-friendly.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icon">⚡</div>
+    <div>
+      <h3>Fast & Optimized Code</h3>
+      <p>Websites are built with clean HTML, CSS, and JavaScript for fast loading. Optimized code improves both performance and SEO.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icon">📱</div>
+    <div>
+      <h3>Fully Responsive Design</h3>
+      <p>Your website looks perfect on all devices — desktop, tablet, and mobile. Responsive design enhances user engagement.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="icon">🔍</div>
+    <div>
+      <h3>SEO-Friendly Structure</h3>
+      <p>Proper headings, meta tags, and structured content help your website rank better on Google.</p>
+    </div>
+  </div>
+   <div class="card">
+    <div class="icon">🔐</div>
+    <div>
+      <h3>Secure & Reliable Website</h3>
+      <p>SSL, secure forms, and best practices ensure your website is safe and reliable.</p>
+    </div>
+  </div>
+
+  
+</div>
+
+
+<!-- RIGHT SIDE -->
+<div class="right">
+
+  <div class="floating">
+    ⭐ <span>100K+</span><br>Happy claint
+  </div>
+
+ 
+ 
+
+  
+
+  <div class="card">
+    <div class="icon">🎯</div>
+    <div>
+      <h3>Clear Call-to-Action (CTA)</h3>
+      <p>Effective buttons, forms, and WhatsApp integration make it easy to convert visitors into leads.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icon">📈</div>
+    <div>
+      <h3>Conversion-Focused Layout</h3>
+      <p>Layouts are designed to turn visitors into customers. The design supports your marketing and business goals.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icon">🧭</div>
+    <div>
+      <h3>Simple & Easy Navigation</h3>
+      <p>Users can quickly find what they need. Navigation is intuitive and hassle-free.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="icon">🛠️</div>
+    <div>
+      <h3>Bug-Free & Clean Code</h3>
+      <p>Websites are free from broken links and errors, ensuring smooth user experience and maintainability.</p>
+    </div>
+  </div>
+  
+ <div class="buttons">
+    <button class="btn btn-primary">View All Courses</button>
+    <button class="btn btn-outline">📞 Talk to counsellor</button>
+  </div>
+</div>
+</div>
+
+ 
+
+</section>
+<section class="testimonial-section">
+
+  <h2>Client & Alumni Testimonials</h2>
+
+  <div class="testimonial-grid">
+
+    <!-- 1 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        The website was delivered with clean UI, fast loading speed and perfect responsiveness.
+        A very skilled IT developer.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=12">
+        <div>
+          <h4>Harmeet Singh</h4>
+          <span>SEO Intern · PPO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        Excellent coding skills and professional communication.
+        The portfolio website helped improve my personal branding.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=32">
+        <div>
+          <h4>Vijaykumar Kedare</h4>
+          <span>Digital Marketing Intern · PPO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        Very reliable and creative developer.
+        The UI/UX design was modern and user-friendly.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=47">
+        <div>
+          <h4>Dishika Jain</h4>
+          <span>Marketing Intern · PPO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        Clean code, structured layout and SEO-friendly development.
+        Highly recommended for IT and web projects.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=5">
+        <div>
+          <h4>Amit Verma</h4>
+          <span>Startup Founder</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        Great experience working together.
+        The website performance and responsiveness were excellent.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=18">
+        <div>
+          <h4>Pooja choudhary</h4>
+          <span>Business Owner</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        The developer understood requirements clearly and delivered exactly what was needed.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=24">
+        <div>
+          <h4>Rahul Meena</h4>
+          <span>Freelance Consultant</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        Perfect choice for modern IT solutions.
+        The UI looks premium and professional.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=36">
+        <div>
+          <h4>Anjali Gupta</h4>
+          <span>HR Manager</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="testimonial-card">
+      <div class="quote">“</div>
+      <p class="testimonial-text">
+        On-time delivery, strong technical knowledge and great support.
+        Would definitely work again.
+      </p>
+      <div class="divider"></div>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?img=40">
+        <div>
+          <h4>Mohit Yadav</h4>
+          <span>Product Manager</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SECTION -->
+<section class="confused-section" id="contact">
+  <div class="confused-container">
+
+    <div class="confused-content">
+      <h2>Still Confused?</h2>
+      <p>
+        We are professional <span>Web Developers & Coders</span> who build
+        fast, modern & responsive websites for businesses, startups and individuals.
+      </p>
+
+      <div class="btn-group">
+        <button class="btn primary" onclick="openPopup()">Build Project</button>
+        <button class="btn secondary" onclick="openPopup()">Contact Us</button>
+      </div>
+    </div>
+
+    <div class="confused-image">
+      <img src="https://i.ibb.co/6nYw5mB/confused-girl.png" alt="Confused">
+    </div>
+
+  </div>
+</section>
+
+<!-- POPUP FORM -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <div class="close" onclick="closePopup()">✖</div>
+    <h3>Build Your Project</h3>
+
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <input type="text" placeholder="Phone / WhatsApp">
+    <input type="text" placeholder="Project Type (Website / App)">
+    <textarea rows="4" placeholder="Describe your project"></textarea>
+
+    <button>Submit Request</button>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank">
+  WhatsApp
+</a>
+
+<script>
+function openPopup(){
+  document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+</script>
+
+<!-- FOOTER START -->
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <!-- ABOUT -->
+    <div class="footer-box">
+      <h3>About Me</h3>
+      <p>
+        I am a professional Web Developer & Coder.
+        I build fast, modern and business-ready websites
+        for startups, companies and individuals.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Me</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-box">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="#">Website Development</a></li>
+        <li><a href="#">Portfolio Website</a></li>
+        <li><a href="#">Business Website</a></li>
+        <li><a href="#">Landing Page</a></li>
+        <li><a href="#">UI / UX Design</a></li>
+        <li><a href="#">Website Redesign</a></li>
+      </ul>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="footer-box">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <ul>
+        <li>Email: yourmail@gmail.com</li>
+        <li>Phone: +91 7413080127</li>
+        <li>Location: India</li>
+      </ul>
+
+      <div class="footer-social">
+        <a href="#">🌐</a>
+        <a href="#">📘</a>
+        <a href="#">📷</a>
+        <a href="#">💼</a>
+        <a href="#">🐦</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    © 2026 | Designed & Developed by <strong>Your Name</strong>
+  </div>
+
+</footer>
+<!-- FOOTER END -->
+
+
+<!-- PROJECTS -->
+
+</body>
+</html>
